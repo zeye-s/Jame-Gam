@@ -11,7 +11,7 @@ sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
 background_mode = 2
 sky = SubResource("Sky_ig7tw")
 
-[node name="Node3D" type="Node3D" unique_id=2110971480]
+[node name="main" type="Node3D" unique_id=2110971480]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=285510688]
 environment = SubResource("Environment_0xm2m")
