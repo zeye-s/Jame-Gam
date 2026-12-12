@@ -1,0 +1,27 @@
+extends CanvasLayer
+var HANDLE
+var PLAYER
+var MAIN
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	HANDLE = get_tree().get_first_node_in_group("handle") as Area3D
+	PLAYER = get_tree().get_first_node_in_group("player") as Node3D
+	MAIN = get_tree().current_scene
+	hide() # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if HANDLE.METER_VALUE >= 100.0:
+		show()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		PLAYER.can_move = false
+		MAIN.SPAWN = false
+
+
+func _on_retry_pressed() -> void:
+	get_tree().change_scene_to_file("res://main.tscn") # Replace with function body.
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit() # Replace with function body.

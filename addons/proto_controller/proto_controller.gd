@@ -4,7 +4,7 @@
 # Happy prototyping!
 
 extends CharacterBody3D
-
+@export var DEAD = false
 ## Can we move around?
 @export var can_move : bool = true
 ## Are we affected by gravity?
@@ -66,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		release_mouse()
 	
 	# Look around
-	if mouse_captured and event is InputEventMouseMotion:
+	if can_move and mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
 	
 	# Toggle freefly mode

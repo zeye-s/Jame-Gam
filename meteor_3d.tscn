@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dfm1cy50os2tu"]
+
+[ext_resource type="Script" uid="uid://b85uln6cn1dns" path="res://meteor_3d.gd" id="1_n7p6a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3p2om"]
+radius = 0.90000004
+
+[sub_resource type="SphereMesh" id="SphereMesh_j8wvh"]
+radial_segments = 8
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7p6a"]
+albedo_color = Color(0.30324456, 0.17176795, 0, 1)
+metallic = 1.0
+metallic_specular = 0.0
+
+[node name="Meteor3D" type="Area3D" unique_id=41958501]
+script = ExtResource("1_n7p6a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=82984322]
+shape = SubResource("SphereShape3D_3p2om")
+
+[node name="meteor" type="MeshInstance3D" parent="." unique_id=1882740382]
+transform = Transform3D(1.8346171, 0, 0, 0, 1.1453042, 0, 0, 0, 1.4057453, 0, 0.035441965, 0)
+mesh = SubResource("SphereMesh_j8wvh")
+surface_material_override/0 = SubResource("StandardMaterial3D_n7p6a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
