@@ -6,3 +6,5 @@ Sound Assets:
 - Warning: https://freesound.org/people/ElanHickler/sounds/507514/
 - Jump: [ https://freesound.org/people/EskimoNeil/sounds/404394/](https://freesound.org/people/D001447733/sounds/464607/)
 - Crank: https://freesound.org/people/kikuchiyo/sounds/214851/
+- lose: https://freesound.org/people/designerschoice/sounds/809044/
+- win: https://freesound.org/people/Mihacappy/sounds/844146/
