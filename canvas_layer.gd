@@ -2,6 +2,9 @@ extends CanvasLayer
 var HANDLE
 var PLAYER
 var MAIN
+@export var WIN = false
+@onready var AUDIO = $AudioStreamPlayer3D
+var SOUND_PLAYED = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	HANDLE = get_tree().get_first_node_in_group("handle") as Area3D
@@ -14,9 +17,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if HANDLE.METER_VALUE >= 100.0:
 		show()
+		if !SOUND_PLAYED:
+			AUDIO.play()
+			SOUND_PLAYED = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		PLAYER.can_move = false
 		MAIN.SPAWN = false
+		WIN = true
 
 
 func _on_retry_pressed() -> void:

@@ -4,6 +4,8 @@
 # Happy prototyping!
 
 extends CharacterBody3D
+@onready var AUDIO = $AudioStreamPlayer3D
+@onready var WALKING = $AudioStreamPlayer3D2
 @export var DEAD = false
 ## Can we move around?
 @export var can_move : bool = true
@@ -94,6 +96,9 @@ func _physics_process(delta: float) -> void:
 	if can_jump:
 		if Input.is_action_just_pressed(input_jump) and is_on_floor():
 			velocity.y = jump_velocity
+			if AUDIO != null:
+				AUDIO.play()
+			
 
 	# Modify speed based on sprinting
 	if can_sprint and Input.is_action_pressed(input_sprint):
@@ -117,6 +122,13 @@ func _physics_process(delta: float) -> void:
 	
 	# Use velocity to actually move
 	move_and_slide()
+	
+	if is_on_floor() and Vector2(velocity.x, velocity.z).length() > 0.1:
+		if not WALKING.playing:
+			WALKING.play()
+	else:
+		if WALKING.playing:
+			WALKING.stop()
 
 
 ## Rotate us to look around.

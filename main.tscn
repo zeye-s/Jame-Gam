@@ -12,7 +12,11 @@
 [ext_resource type="Script" uid="uid://de5arost32n8y" path="res://tutorial.gd" id="10_4c57u"]
 [ext_resource type="Script" uid="uid://dw05h8cpyafcr" path="res://game_over.gd" id="11_efxa6"]
 [ext_resource type="Script" uid="uid://cjcarxpdojih1" path="res://canvas_layer.gd" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://by6hcxol4tat1" path="res://lose.wav" id="13_2cqfq"]
 [ext_resource type="Script" uid="uid://dn18i1ieco56s" path="res://void.gd" id="13_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://byodr2klop5ff" path="res://space_ambience.wav" id="14_w48qg"]
+[ext_resource type="AudioStream" uid="uid://bi0rl8ep74sqs" path="res://crank.wav" id="15_vivmo"]
+[ext_resource type="AudioStream" uid="uid://bwuejikifcq88" path="res://win.wav" id="15_yaehf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -667,6 +671,11 @@ script = ExtResource("6_5vw27")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.35000002, -2.9802322e-08)
 shape = SubResource("BoxShape3D_3p2om")
 
+[node name="crank" type="AudioStreamPlayer3D" parent="HandlePivot/Handle/Handle3D" unique_id=719925411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -2.3, 0)
+stream = ExtResource("15_vivmo")
+volume_db = -2.985
+
 [node name="progress" type="CanvasLayer" parent="." unique_id=989015866]
 
 [node name="Control" type="Control" parent="progress" unique_id=1253768331]
@@ -740,7 +749,11 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_vivmo")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2cqfq")
 text = "EXIT"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1278824834]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="GameOver" unique_id=80664552]
+stream = ExtResource("13_2cqfq")
+volume_db = -10.149
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1278824834 groups=["win"]]
 script = ExtResource("12_dg77c")
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=99323521]
@@ -792,6 +805,9 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_vivmo")
 theme_override_styles/hover = SubResource("StyleBoxFlat_2cqfq")
 text = "EXIT"
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="CanvasLayer" unique_id=1344406068]
+stream = ExtResource("15_yaehf")
+
 [node name="void" type="Area3D" parent="." unique_id=1053143244 groups=["void"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -27, 0)
 script = ExtResource("13_ycdy4")
@@ -800,8 +816,14 @@ script = ExtResource("13_ycdy4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.49950027, -2.5)
 shape = SubResource("BoxShape3D_t6sh4")
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=229735490]
+stream = ExtResource("14_w48qg")
+volume_db = -43.08
+
 [connection signal="body_entered" from="HandlePivot/Handle/Handle3D" to="HandlePivot/Handle/Handle3D" method="_on_body_entered"]
 [connection signal="body_exited" from="HandlePivot/Handle/Handle3D" to="HandlePivot/Handle/Handle3D" method="_on_body_exited"]
 [connection signal="pressed" from="GameOver/Control/Panel/VBoxContainer/retry" to="GameOver" method="_on_retry_pressed"]
 [connection signal="pressed" from="GameOver/Control/Panel/VBoxContainer/exit" to="GameOver" method="_on_exit_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBoxContainer/retry" to="CanvasLayer" method="_on_retry_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Panel/VBoxContainer/exit" to="CanvasLayer" method="_on_exit_pressed"]
 [connection signal="body_entered" from="void" to="void" method="_on_body_entered"]

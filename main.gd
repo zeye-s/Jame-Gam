@@ -2,6 +2,9 @@
 extends Node3D
 
 const METEOR_3D = preload("res://meteor_3d.tscn")
+@onready var AUDIO = $AudioStreamPlayer3D
+
+
 
 @export var SPAWN: bool = false
 var SPAWN_TIMER = 0.0
@@ -31,9 +34,11 @@ func _process(delta: float) -> void:
 		SPAWN_TIMER += delta
 		if SPAWN_TIMER >= SPAWN_INTERVAL:
 			SPAWN_TIMER -= SPAWN_INTERVAL
-			#spawn_meteor()
+			spawn_meteor()
 	_update_orbit(delta)
 	SPAWN_INTERVAL = 5.0 - (HANDLE.METER_VALUE / 50)
+	if !AUDIO.playing:
+		AUDIO.play()
 
 
 func _update_orbit(delta: float) -> void:

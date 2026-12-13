@@ -17,10 +17,10 @@ var INTERACT_METER: ProgressBar
 
 @export var METER_VALUE = 5.0
 var METER_FILL_SPEED = 2.0
-var METER_DRAIN_SPEED = 0.75
+var METER_DRAIN_SPEED = 1.75
 var METER_COMPLETE = false
 
-
+@onready var AUDIO = $crank
 
 func _ready() -> void:
 	INTERACT_BUTTON = get_tree().get_first_node_in_group("interact_button") as Button
@@ -59,11 +59,15 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_released("interact"):
 			_on_interact_up()
 	if INTERACTING and PLAYER_IN_RANGE and MAIN.SPAWN:
-		PIVOT.rotation.x += ROTATE_SPEED * _delta
+		PIVOT.rotation.x -= ROTATE_SPEED * _delta
 		METER_VALUE += METER_FILL_SPEED * _delta
+		if !AUDIO.playing:
+			AUDIO.play()
+		
 	else:
 		if MAIN.SPAWN:
 			METER_VALUE -= METER_DRAIN_SPEED * _delta
+		AUDIO.stop()
 	
 	METER_VALUE = clampf(METER_VALUE, 0.0, 100.0)
 	INTERACT_METER.value = METER_VALUE
@@ -88,7 +92,7 @@ func _on_interact_down() -> void:
 	MAIN.SPAWN = true
 	if not PLAYER_IN_RANGE:
 		return
-
+	
 	INTERACTING = true
 	print("Started holding interact!")
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfm1cy50os2tu"]
 
 [ext_resource type="Script" uid="uid://b85uln6cn1dns" path="res://meteor_3d.gd" id="1_n7p6a"]
+[ext_resource type="AudioStream" uid="uid://kdiiopi3f3g6" path="res://warning.wav" id="2_lt6bp"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3p2om"]
 radius = 0.90000004
@@ -24,5 +25,9 @@ shape = SubResource("SphereShape3D_3p2om")
 transform = Transform3D(1.8346171, 0, 0, 0, 1.1453042, 0, 0, 0, 1.4057453, 0, 0.035441965, 0)
 mesh = SubResource("SphereMesh_j8wvh")
 surface_material_override/0 = SubResource("StandardMaterial3D_n7p6a")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=2039426450]
+stream = ExtResource("2_lt6bp")
+volume_db = 1.015
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
