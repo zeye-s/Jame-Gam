@@ -8,3 +8,6 @@ Sound Assets:
 - Crank: https://freesound.org/people/kikuchiyo/sounds/214851/
 - lose: https://freesound.org/people/designerschoice/sounds/809044/
 - win: https://freesound.org/people/Mihacappy/sounds/844146/
+
+Gameplay
+-Dodge incoming asteroids and crank the machine to 100%. Move around using WASD and Space bar to jump. The game won't officially start until you interact with the machine. Hold E near the machine to crank it. As you fill the meter, asteroids will become more frequent and faster. Make sure to monitor the meter as they will decrease if you are not actively cranking the machine, and you will fail if the meter reaches 0.
